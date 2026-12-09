@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الإنترنت بلا حدود | عبدالرحمن</title>
+  <style>
+    :root {
+      --bg: #080b14;
+      --bg-2: #10182b;
+      --surface: rgba(17, 25, 43, 0.82);
+      --surface-2: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --c1: #38bdf8;
+      --c2: #818cf8;
+      --btn-text: #06101a;
+      --glow-1: rgba(56, 189, 248, 0.25);
+      --glow-2: rgba(129, 140, 248, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 20%, var(--glow-1), transparent 46%),
+        radial-gradient(circle at 82% 78%, var(--glow-2), transparent 48%),
+        linear-gradient(155deg, var(--bg) 0%, var(--bg-2) 100%);
+      transition: background 0.4s ease;
+    }
+
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.38s ease, visibility 0.38s ease;
+    }
+
+    #preloader.done {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .spinner {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 0deg, var(--c1), var(--c2), var(--c1));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spin 1s linear infinite;
+    }
+
+    .preloader-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 8px 10px;
+    }
+
+    .mix-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .mix-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--c1);
+    }
+
+    .mix-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      box-shadow: 0 0 12px var(--glow-1);
+    }
+
+    .top-search {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .top-search input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 13px;
+      padding: 7px 8px;
+      outline: none;
+    }
+
+    .top-search input::placeholder {
+      color: var(--muted);
+    }
+
+    .top-search button {
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      color: var(--btn-text);
+      border: none;
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .center-hero {
+      margin: auto 0;
+      padding: 36px 4px;
+      text-align: center;
+    }
+
+    .main-title {
+      font-size: clamp(2.15rem, 7.2vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.18;
+      background: linear-gradient(135deg, var(--text) 15%, var(--c1) 60%, var(--c2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .sub-desc {
+      max-width: 500px;
+      margin: 0 auto 28px;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .search-box {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 38px var(--glow-1);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--c1);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42), 0 0 44px var(--glow-2);
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-form input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 15.5px;
+      padding: 14px 16px;
+      outline: none;
+    }
+
+    .search-form input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-form button {
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      color: var(--btn-text);
+      border: none;
+      border-radius: 16px;
+      padding: 13px 24px;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .search-form button:hover {
+      transform: scale(1.02);
+      filter: brightness(1.06);
+    }
+
+    .bottom-card {
+      text-align: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .name-line {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .phone-line {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--c1);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(3, 5, 10, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .mixes-list {
+      padding: 14px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .mix-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-align: right;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .mix-option:hover {
+      transform: translateY(-2px);
+      border-color: var(--c1);
+    }
+
+    .mix-option.active {
+      border-color: var(--c1);
+      box-shadow: 0 0 0 1px var(--c1) inset;
+    }
+
+    .mix-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    @media (max-width: 520px) {
+      .top-bar { flex-wrap: wrap; }
+      .top-search { width: 100%; }
+      .search-form { flex-direction: column; align-items: stretch; }
+      .search-form button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader">
+    <div class="spinner"></div>
+    <div class="preloader-text">جاري تشغيل البروكسي الجديد...</div>
+  </div>
+
+  <div class="page">
+    <header class="top-bar">
+      <button type="button" class="mix-btn" id="openMixModal">
+        <span class="mix-dot"></span>
+        <span id="activeMixText">ميكس 1 • سايبر أزرق</span>
+      </button>
+
+      <form class="top-search" action="/open" method="get">
+        <input type="text" name="q" placeholder="ابحث عن أي شيء أو اكتب رابطاً..." autocomplete="off" />
+        <button type="submit">بحث</button>
+      </form>
+    </header>
+
+    <main class="center-hero">
+      <h1 class="main-title">الإنترنت بلا حدود.</h1>
+      <p class="sub-desc">ابحث عن أي موضوع أو سؤال أو موقع تريده وافتحه مباشرة مع 40 ميكس ألوان متناسقة.</p>
+
+      <div class="search-box">
+        <form class="search-form" action="/open" method="get">
+          <input type="text" name="q" placeholder="ابحث عن أي حاجة أو اكتب رابط الموقع..." required autofocus />
+          <button type="submit">بحث</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="bottom-card">
+      <div class="name-line">عبدالرحمن | Abdelrahman</div>
+      <div class="phone-line">01557391031</div>
+    </footer>
+  </div>
+
+  <div class="modal-bg" id="mixModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>40 ميكس ألوان عصرية ومتناسقة</h2>
+        <button type="button" class="modal-close" id="closeMixModal">إغلاق</button>
+      </div>
+      <div class="mixes-list" id="mixesList"></div>
+    </div>
+  </div>
+
+  <script>
+    const MIXES_40 = [
+      { name: "سايبر أزرق", bg: "#080b14", bg2: "#10182b", surface: "rgba(17, 25, 43, 0.82)", text: "#f8fafc", muted: "#94a3b8", c1: "#38bdf8", c2: "#818cf8", btnText: "#06101a" },
+      { name: "نيون بنفسجي", bg: "#0b0714", bg2: "#160e29", surface: "rgba(25, 16, 46, 0.82)", text: "#faf5ff", muted: "#b7a8d6", c1: "#c084fc", c2: "#f472b6", btnText: "#14071d" },
+      { name: "زمردي ليلكي", bg: "#06110e", bg2: "#0c211b", surface: "rgba(13, 35, 29, 0.82)", text: "#ecfdf5", muted: "#94bdb0", c1: "#34d399", c2: "#22d3ee", btnText: "#051712" },
+      { name: "غروب كهرماني", bg: "#120a06", bg2: "#24130b", surface: "rgba(36, 19, 11, 0.82)", text: "#fff7ed", muted: "#cba993", c1: "#fb923c", c2: "#facc15", btnText: "#1c0e05" },
+      { name: "فلامينجو وردي", bg: "#13070d", bg2: "#260d19", surface: "rgba(38, 13, 25, 0.82)", text: "#fdf2f8", muted: "#cfa2b8", c1: "#fb7185", c2: "#e879f9", btnText: "#1f0611" },
+      { name: "محيط فيروزي", bg: "#061015", bg2: "#0b1e29", surface: "rgba(12, 32, 43, 0.82)", text: "#f0f9ff", muted: "#93b9cc", c1: "#2dd4bf", c2: "#60a5fa", btnText: "#05141a" },
+      { name: "ذهب و فحم", bg: "#0d0b06", bg2: "#1c170c", surface: "rgba(28, 23, 12, 0.84)", text: "#fefce8", muted: "#c7be97", c1: "#fbbf24", c2: "#f97316", btnText: "#1a1404" },
+      { name: "أرجواني ملكي", bg: "#0a0717", bg2: "#150e2e", surface: "rgba(21, 14, 46, 0.84)", text: "#f5f3ff", muted: "#aba2d6", c1: "#a78bfa", c2: "#38bdf8", btnText: "#0d0821" },
+      { name: "نعناع عصري", bg: "#07120f", bg2: "#0e241e", surface: "rgba(14, 36, 30, 0.82)", text: "#f0fdf4", muted: "#98bfb0", c1: "#4ade80", c2: "#a3e635", btnText: "#071a0e" },
+      { name: "ياقوتي قرمزي", bg: "#120609", bg2: "#240c12", surface: "rgba(36, 12, 18, 0.84)", text: "#fff1f2", muted: "#cfa0a8", c1: "#f43f5e", c2: "#fb923c", btnText: "#1e050b" },
+      { name: "سماوي جليدي", bg: "#070e14", bg2: "#0e1c29", surface: "rgba(14, 28, 41, 0.82)", text: "#f0f9ff", muted: "#9bb8cf", c1: "#7dd3fc", c2: "#c4b5fd", btnText: "#07131d" },
+      { name: "ليزر ليموني", bg: "#0c0f06", bg2: "#181e0b", surface: "rgba(24, 30, 11, 0.84)", text: "#f7fee7", muted: "#b7c499", c1: "#a3e635", c2: "#2dd4bf", btnText: "#111704" },
+      { name: "شفق مرجاني", bg: "#120809", bg2: "#241013", surface: "rgba(36, 16, 19, 0.84)", text: "#fff5f5", muted: "#cca3a8", c1: "#ff7b72", c2: "#ffb86c", btnText: "#1e090b" },
+      { name: "إنديجو عميق", bg: "#070914", bg2: "#0e1329", surface: "rgba(14, 19, 41, 0.84)", text: "#eef2ff", muted: "#9ca6cf", c1: "#6366f1", c2: "#22d3ee", btnText: "#080a1c" },
+      { name: "خزامى هادئ", bg: "#0d0914", bg2: "#1a1229", surface: "rgba(26, 18, 41, 0.82)", text: "#faf5ff", muted: "#b5a8cc", c1: "#d8b4fe", c2: "#f9a8d4", btnText: "#180d24" },
+      { name: "برونز و نحاس", bg: "#110b07", bg2: "#21150e", surface: "rgba(33, 21, 14, 0.84)", text: "#fdf8f6", muted: "#c7aba0", c1: "#ea580c", c2: "#eab308", btnText: "#1c0e06" },
+      { name: "أكوا كهربائي", bg: "#061113", bg2: "#0b2226", surface: "rgba(11, 34, 38, 0.84)", text: "#ecfeff", muted: "#92bec4", c1: "#06b6d4", c2: "#8b5cf6", btnText: "#051417" },
+      { name: "توت بري", bg: "#100712", bg2: "#200d24", surface: "rgba(32, 13, 36, 0.84)", text: "#fdf4ff", muted: "#c49ec9", c1: "#e879f9", c2: "#fb7185", btnText: "#1c0720" },
+      { name: "سرو غامق", bg: "#060e0b", bg2: "#0c1c16", surface: "rgba(12, 28, 22, 0.84)", text: "#ecfdf5", muted: "#95b8ab", c1: "#10b981", c2: "#84cc16", btnText: "#051710" },
+      { name: "كوبالت عصري", bg: "#070c14", bg2: "#0e1729", surface: "rgba(14, 23, 41, 0.84)", text: "#eff6ff", muted: "#9ab0cf", c1: "#3b82f6", c2: "#14b8a6", btnText: "#07101f" },
+      { name: "شمس دافئة", bg: "#120d06", bg2: "#24190b", surface: "rgba(36, 25, 11, 0.84)", text: "#fffbeb", muted: "#cbb797", c1: "#f59e0b", c2: "#ec4899", btnText: "#1c1204" },
+      { name: "أوركيد مشرق", bg: "#0e0714", bg2: "#1c0e29", surface: "rgba(28, 14, 41, 0.84)", text: "#fdf4ff", muted: "#bea3cf", c1: "#c026d3", c2: "#38bdf8", btnText: "#190721" },
+      { name: "بحر الشمال", bg: "#071013", bg2: "#0d1f26", surface: "rgba(13, 31, 38, 0.84)", text: "#f0f9ff", muted: "#94b7c4", c1: "#0ea5e9", c2: "#2dd4bf", btnText: "#06141a" },
+      { name: "مشمش ناعم", bg: "#120b08", bg2: "#241610", surface: "rgba(36, 22, 16, 0.84)", text: "#fff7ed", muted: "#cbb0a3", c1: "#fb923c", c2: "#f472b6", btnText: "#1d0f08" },
+      { name: "ماجنتا و نيلي", bg: "#110612", bg2: "#220c24", surface: "rgba(34, 12, 36, 0.84)", text: "#fdf2f8", muted: "#c49dc7", c1: "#ec4899", c2: "#6366f1", btnText: "#1c061d" },
+      { name: "زيتوني أنيق", bg: "#0d0f07", bg2: "#191e0d", surface: "rgba(25, 30, 13, 0.84)", text: "#f7fee7", muted: "#b7c29d", c1: "#84cc16", c2: "#fbbf24", btnText: "#131705" },
+      { name: "عقيق أزرق", bg: "#060d14", bg2: "#0c1928", surface: "rgba(12, 25, 40, 0.84)", text: "#f0f9ff", muted: "#93b4cf", c1: "#0284c7", c2: "#a855f7", btnText: "#05121d" },
+      { name: "وردي باستيل", bg: "#13090e", bg2: "#26121c", surface: "rgba(38, 18, 28, 0.82)", text: "#fdf2f8", muted: "#cca6b8", c1: "#f9a8d4", c2: "#fde047", btnText: "#1f0b14" },
+      { name: "أخضر مطري", bg: "#06110d", bg2: "#0c221a", surface: "rgba(12, 34, 26, 0.84)", text: "#ecfdf5", muted: "#93bdb0", c1: "#059669", c2: "#38bdf8", btnText: "#051711" },
+      { name: "برقوقي ليلكي", bg: "#0d0713", bg2: "#1a0e26", surface: "rgba(26, 14, 38, 0.84)", text: "#faf5ff", muted: "#b8a3cc", c1: "#9333ea", c2: "#f43f5e", btnText: "#170721" },
+      { name: "رمادي معدني", bg: "#0a0c10", bg2: "#141820", surface: "rgba(20, 24, 32, 0.85)", text: "#f8fafc", muted: "#a1aab8", c1: "#60a5fa", c2: "#cbd5e1", btnText: "#080b10" },
+      { name: "شفق قطبي", bg: "#061110", bg2: "#0c2220", surface: "rgba(12, 34, 32, 0.84)", text: "#f0fdfa", muted: "#92beb9", c1: "#2dd4bf", c2: "#a78bfa", btnText: "#051715" },
+      { name: "كراميل داكن", bg: "#110a06", bg2: "#22140c", surface: "rgba(34, 20, 12, 0.84)", text: "#fff7ed", muted: "#c9ac99", c1: "#d97706", c2: "#fb7185", btnText: "#1c0e06" },
+      { name: "أزرق كهربائي", bg: "#060b16", bg2: "#0c162c", surface: "rgba(12, 22, 44, 0.84)", text: "#eff6ff", muted: "#93add4", c1: "#2563eb", c2: "#38bdf8", btnText: "#050e21" },
+      { name: "ليمون و بنفسج", bg: "#0c0b14", bg2: "#181628", surface: "rgba(24, 22, 40, 0.84)", text: "#f8fafc", muted: "#adaac9", c1: "#bef264", c2: "#c084fc", btnText: "#12111f" },
+      { name: "فراولة و توت", bg: "#13070b", bg2: "#260d16", surface: "rgba(38, 13, 22, 0.84)", text: "#fff1f2", muted: "#cfa1b0", c1: "#fb7185", c2: "#c026d3", btnText: "#1f060f" },
+      { name: "بحيرة هادئة", bg: "#061013", bg2: "#0c2026", surface: "rgba(12, 32, 38, 0.84)", text: "#ecfeff", muted: "#92b8c2", c1: "#22d3ee", c2: "#4ade80", btnText: "#051519" },
+      { name: "نحاسي و ليلكي", bg: "#11090e", bg2: "#22121c", surface: "rgba(34, 18, 28, 0.84)", text: "#fdf4ff", muted: "#c7a3b9", c1: "#f97316", c2: "#c084fc", btnText: "#1c0c15" },
+      { name: "صيف مشرق", bg: "#0c1008", bg2: "#182010", surface: "rgba(24, 32, 16, 0.84)", text: "#f7fee7", muted: "#b4c29d", c1: "#a3e635", c2: "#38bdf8", btnText: "#121808" },
+      { name: "ليلة سحرية", bg: "#080712", bg2: "#100e24", surface: "rgba(16, 14, 36, 0.85)", text: "#f5f3ff", muted: "#a59ec9", c1: "#818cf8", c2: "#e879f9", btnText: "#0c0a1f" }
+    ];
+
+    const root = document.documentElement;
+    const mixesList = document.getElementById("mixesList");
+    const mixModal = document.getElementById("mixModal");
+    const activeMixText = document.getElementById("activeMixText");
+
+    function rgbaFromHex(hex, alpha) {
+      const clean = hex.replace("#", "");
+      const n = parseInt(clean, 16);
+      return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+    }
+
+    function setMix(index) {
+      const idx = Math.max(0, Math.min(MIXES_40.length - 1, Number(index) || 0));
+      const m = MIXES_40[idx];
+
+      root.style.setProperty("--bg", m.bg);
+      root.style.setProperty("--bg-2", m.bg2);
+      root.style.setProperty("--surface", m.surface);
+      root.style.setProperty("--text", m.text);
+      root.style.setProperty("--muted", m.muted);
+      root.style.setProperty("--c1", m.c1);
+      root.style.setProperty("--c2", m.c2);
+      root.style.setProperty("--btn-text", m.btnText);
+      root.style.setProperty("--glow-1", rgbaFromHex(m.c1, 0.25));
+      root.style.setProperty("--glow-2", rgbaFromHex(m.c2, 0.22));
+
+      activeMixText.textContent = `ميكس ${idx + 1} • ${m.name}`;
+      try { localStorage.setItem("new_abdelrahman_mix", String(idx)); } catch (e) {}
+
+      document.querySelectorAll(".mix-option").forEach((btn, i) => {
+        btn.classList.toggle("active", i === idx);
+      });
+    }
+
+    MIXES_40.forEach((m, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mix-option";
+      btn.innerHTML = `
+        <span class="mix-chip" style="background: linear-gradient(135deg, ${m.c1}, ${m.c2});"></span>
+        <span>${idx + 1}. ${m.name}</span>
+      `;
+      btn.addEventListener("click", () => {
+        setMix(idx);
+        mixModal.classList.remove("show");
+      });
+      mixesList.appendChild(btn);
+    });
+
+    let savedMix = 0;
+    try { savedMix = Number(localStorage.getItem("new_abdelrahman_mix") || 0); } catch (e) {}
+    setMix(savedMix);
+
+    document.getElementById("openMixModal").addEventListener("click", () => mixModal.classList.add("show"));
+    document.getElementById("closeMixModal").addEventListener("click", () => mixModal.classList.remove("show"));
+    mixModal.addEventListener("click", (e) => {
+      if (e.target === mixModal) mixModal.classList.remove("show");
+    });
+
+    window.addEventListener("load", () => {
+      setTimeout(() => document.getElementById("preloader").classList.add("done"), 400);
+    });
+  </script>
+</body>
+</html>

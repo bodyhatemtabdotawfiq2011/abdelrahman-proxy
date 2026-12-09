@@ -1,0 +1,12 @@
+{
+  "name": "abdelrahman-proxy",
+  "version": "1.0.0",
+  "description": "Custom web proxy with 40 color mixes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
